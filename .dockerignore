@@ -1,0 +1,12 @@
+**
+!Dockerfile
+!requirements.txt
+!engine/
+engine/**
+!engine/*.py
+!bot/
+bot/**
+!bot/*.py
+**/__pycache__/
+**/*.pyc
+**/.env*

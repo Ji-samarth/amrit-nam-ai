@@ -1,0 +1,30 @@
+[
+  {
+    "chunk_id": "demo-1",
+    "text": "At dawn the keeper set a blue bowl by the window. Each visitor wrote down one small act of kindness before leaving.",
+    "language": "en",
+    "section": "Page 1",
+    "book": "Harbor Journal"
+  },
+  {
+    "chunk_id": "demo-2",
+    "text": "Every Saturday the crew chose a quiet spot on the pier for five minutes of silent reflection.",
+    "language": "en",
+    "section": "Page 2",
+    "book": "Harbor Journal"
+  },
+  {
+    "chunk_id": "demo-3",
+    "text": "The garden club shared its first tomatoes with the neighbours who helped repair the gate.",
+    "language": "en",
+    "section": "Page 3",
+    "book": "Garden Notes"
+  },
+  {
+    "chunk_id": "demo-4",
+    "text": "हर रविवार को बगीचे में लोग पाँच मिनट शांत बैठते हैं और फिर मिलकर पौधों को पानी देते हैं।",
+    "language": "hi",
+    "section": "Page 4",
+    "book": "Garden Notes"
+  }
+]
