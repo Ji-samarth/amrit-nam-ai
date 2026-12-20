@@ -35,17 +35,13 @@ def key(text):
     return re.sub(r"[?.।]+$", "", text.strip().casefold())
 
 
-def show(query):
+def search(query):
     from engine.answer import validate
     from engine.retrieve import retrieve
 
     start = time.perf_counter()
     hits = retrieve(query)
-    print(f"\n{query}   ·   {(time.perf_counter() - start) * 1000:.0f} ms retrieval")
-    for hit in hits:
-        print(
-            f"  {hit['score']:.3f}   {hit['book']} / {hit['section']}\n          {hit['text']}"
-        )
+    out = dict(query=query, hits=hits, ms=round((time.perf_counter() - start) * 1000))
     for question, uid, sentence in CASES:
         if key(query) == key(question):
             claims = [
@@ -54,13 +50,27 @@ def show(query):
                 if h["id"] == uid
             ]
             result = validate(json.dumps(dict(claims=claims)), hits)
-            print(
-                "\nScripted claim · live citation check\n",
-                result["answer"],
-                result["references"],
-                sep="\n",
-            )
-            return result["found"] == bool(uid)
+            out.update(result=result, passed=result["found"] == bool(uid))
+            break
+    return out
+
+
+def show(query):
+    out = search(query)
+    print(f"\n{query}   ·   {out['ms']} ms retrieval")
+    for hit in out["hits"]:
+        print(
+            f"  {hit['score']:.3f}   {hit['book']} / {hit['section']}\n          {hit['text']}"
+        )
+    if "result" in out:
+        result = out["result"]
+        print(
+            "Scripted example · live citation check",
+            result["answer"],
+            result["references"],
+            sep="\n",
+        )
+        return out["passed"]
     print("Free search · passages only")
 
 
@@ -86,7 +96,9 @@ def benchmark():
 def interactive():
     from bot.runtime import MAX_BYTES, transcribe
 
-    print("\nAMRIT NAM BOT   /   Synthetic library   ·   Local retrieval")
+    print(
+        "\nAMRIT NAM BOT   /   Synthetic library   ·   Live retrieval   ·   Scripted answers"
+    )
     for i, (q, _, _) in enumerate(CASES, 1):
         print(f"  {i}   {q}")
     while True:
@@ -115,6 +127,7 @@ def interactive():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--web", action="store_true")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as path:
         db = Path(path) / "index"
@@ -144,6 +157,10 @@ def main():
             benchmark()
             if not all(results):
                 raise SystemExit("Guided check failed")
+        elif args.web:
+            from demo_server import serve
+
+            serve([row[0] for row in CASES], search)
         else:
             interactive()
 

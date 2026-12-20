@@ -8,7 +8,7 @@
 
 ## Alternatives by role
 
-- **ML evaluation** — Audited 68 development prompts by removing title hints, exposing a drop from 37 to 13 top-three source matches in an experimental ranking method.
+- **ML evaluation** — Audited 68 machine-labelled development prompts by removing title hints, exposing a drop from 37 to 13 top-three source matches in an experimental ranking method.
 - **Backend** — Added backpressure across queued and active Telegram work, isolated blocking inference in threads and tested overload handling without live API calls.
 - **Applied AI** — Built a credential-free RAG walkthrough with real CPU retrieval, synthetic voice input and scripted claims, measuring 55.8 ms median warm retrieval on four synthetic passages.
 

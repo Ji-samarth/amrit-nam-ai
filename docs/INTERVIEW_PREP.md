@@ -10,7 +10,7 @@
 
 **Why serialize inference?** Concurrent coroutines can share a heavy model without blocking the event loop. The lock limits competing CPU work, including a worker thread that continues after coroutine cancellation. Waiting requests may experience higher latency.
 
-**What does 55.8 ms mean?** Median warm retrieval for 40 serial calls across four toy questions. It excludes model loading, transcription, network and generation. The first query and larger indexes need separate measurements.
+**What does 55.8 ms mean?** Median warm retrieval for 40 serial calls across four synthetic questions on four fictional passages. It excludes model loading, transcription, network and generation. The first query and larger indexes need separate measurements.
 
 **How would you evaluate changes?** Collect naturally phrased questions, hide method names, deduplicate pooled passages, grade partial support and reserve a blind split. Compare Hit@K and MRR by language, graded relevance and unsupported-query rejection. See [the failed experiments](ENGINEERING_STORIES.md).
 

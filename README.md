@@ -1,8 +1,10 @@
-# Amrit Nam Bot
+# Amrit Nam Bot · Multilingual retrieval with citations
 
 A multilingual Telegram assistant for finding and citing passages in a spiritual reading collection. Readers can describe an idea in English, Hindi or Roman Hindi, or ask by voice, even when they don't know the book or page.
 
-**Try it without credentials.** This edition ships four fictional passages from *Harbor Journal* and *Garden Notes*. The terminal demo runs real multilingual retrieval and citation checks. Five guided examples use scripted claims so you can inspect the evidence without contacting a generation service.
+**Python 3.11 · multilingual E5 · ChromaDB · Whisper · Telegram · SQLite**
+
+**Try it without credentials.** This edition ships four fictional passages from *Harbor Journal* and *Garden Notes*. The browser and terminal demos run local vector search and citation validation. **All guided answers and the fallback are scripted. There is no live generation in either demo.** Free searches show retrieved passages only.
 
 **Demo video** — recording pending · [Walkthrough and shot list](docs/DEMO.md)
 
@@ -16,19 +18,21 @@ source .venv/bin/activate
 uv pip install -r requirements-macos-arm64.txt
 uv pip check
 python -m unittest discover -s tests
-python -m demo
+python -m demo --web
 ```
 
-Enter **1–5**, type a free search to see ranked passages, or enter **q** to exit. Each run builds a temporary index from the bundled sample. No .env file required. See [voice setup](docs/DEMO.md) for a synthetic clip. With cached weights, set HF_HUB_OFFLINE=1 to skip Hub requests. Other platforms can try requirements.txt with the same Python version. Only the macOS ARM64 dependency snapshot was exercised.
+Open http://127.0.0.1:8765 in your browser. Select a guided question or search the fictional library. Stop the server with Ctrl+C.
 
-| Guided prompt | Example output |
+For the terminal version, run `python -m demo`. Enter **1–5**, type a free search to see ranked passages, or enter **q** to exit. Each run builds a temporary index from the bundled sample. No .env file required. See [voice setup](docs/DEMO.md) for a synthetic clip. With cached weights, set HF_HUB_OFFLINE=1 to skip Hub requests. Other platforms can try requirements.txt with the same Python version. Only the macOS ARM64 dependency snapshot was exercised.
+
+| Guided prompt | Scripted output (English excerpt for fallback) |
 |---|---|
 | Where did the keeper put the blue bowl? | The keeper put it by the window. [1] · Harbor Journal, Page 1 |
 | रविवार को लोग पौधों के लिए क्या करते हैं? | वे मिलकर पौधों को पानी देते हैं। [1] · Garden Notes, Page 4 |
 | Saturday ko crew kya karti thi? | Crew pier par paanch minute shaanti se reflection karti thi. [1] · Harbor Journal, Page 2 |
 | When does the ferry depart? | I couldn't find enough evidence in the books. |
 
-## How the bot works
+## Connected bot architecture (separate from the demo)
 
 ```mermaid
 flowchart LR
@@ -50,9 +54,11 @@ flowchart LR
 - **Answers** — the hosted model proposes sentences and evidence. Python checks each source index and normalized quote, then formats references from local metadata. An invalid span can invalidate the whole response. A matching quote alone cannot prove the paraphrase is correct.
 - **Runtime** — python-telegram-bot handles asynchronous updates. Blocking inference runs in worker threads. Bounded intake, rate limits, a heartbeat and SQLite votes support single-instance operation. Voice decoding caps input at 4 MiB and 60 seconds.
 
-The terminal walkthrough replaces Telegram with stdin and Groq with fixed test cases. It only offers a scripted claim if its designated passage was retrieved. The ferry case supplies an empty claim list to demonstrate fallback. Live Telegram and Groq integration was excluded from public verification.
+Both walkthroughs replace Groq with fixed test cases. It only offers a scripted claim if its designated passage was retrieved. The ferry case supplies an empty claim list to demonstrate fallback. Live Telegram and Groq integration was excluded from public verification.
 
-## Reproduce the checks
+## Synthetic integration checks
+
+These are local smoke tests on four fictional passages. Real-world retrieval quality, end-to-end response time and live generation remain unverified in this release.
 
 ```sh
 python -m demo --check
@@ -62,7 +68,7 @@ DB_PATH=runtime/demo-index python -m engine.evaluate --labels samples/labels.jso
 
 Use a fresh index path on repeat builds. The evaluator compares returned IDs with four hand-written positive labels. Hit@3 counts questions with a match in the first three results. MRR@3 averages reciprocal first-match rank, with zero for a miss.
 
-| Local check | Measured result |
+| Synthetic check | Local result |
 |---|---|
 | Four distinct labeled questions, four passages | Hit@3 4/4 · MRR@3 1.00 |
 | Warm retrieval, 10 sequential rounds of four queries | Median 55.8 ms · p95 59.7 ms |

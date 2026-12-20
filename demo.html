@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amrit Nam Bot · Evidence explorer</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ee;color:#183e37;margin:0;font:16px/1.55 system-ui,sans-serif}
+main{width:min(1100px,93%);margin:auto}header,.row{display:flex;align-items:center;gap:12px}
+header{padding:22px 0;border-bottom:1px solid #ccd5cb;justify-content:space-between}
+strong{font:600 24px Georgia}small,label{font:bold 11px system-ui;letter-spacing:1.4px;text-transform:uppercase}
+small{color:#536b60}h1,h2{font:normal clamp(26px,3vw,40px)/1.2 Georgia,serif;margin:8px 0 16px}
+.grid{display:grid;grid-template-columns:32% 1fr;gap:34px;margin:30px 0}
+button,input{font:inherit;padding:12px 15px;border:1px solid #cbd3c8;border-radius:10px;color:inherit;background:white}
+button{cursor:pointer;text-align:left}button:hover{border-color:#16775e}button.active,.primary{color:white;background:#155949}
+button:disabled{cursor:wait;opacity:.65}aside button{display:block;margin:10px 0;width:100%;font-size:15px}
+input{flex:1;min-width:0}article{border-top:1px solid #ced7ce;padding:13px 0}
+article b{color:#155949}article span{float:right;font:14px monospace;margin-top:5px}
+p{margin:6px 0}.box{background:#e2eee5;padding:17px 22px;border-radius:14px;margin:18px 0}
+.box p{font-size:20px;white-space:pre-line}#notice{background:#ffebca;color:#734710;padding:7px 13px;border-radius:8px;font-size:14px}
+#status,footer{font-size:14px;color:#486257}#status{margin:12px 0}audio{width:100%;height:36px;margin-top:8px}
+footer{border-top:1px solid #ccd5cb;padding-top:15px;margin-top:17px}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:10px}header{flex-wrap:wrap}}
+</style>
+<main>
+<header><strong>Amrit Nam Bot</strong><div id="notice">Synthetic library · Scripted answers · No live generation</div></header>
+<div class="grid">
+<aside><small>Guided questions</small><div id="list"></div>
+<footer id="voice" hidden><small>Synthetic English audio</small>
+<audio controls src="/clip" preload="none"></audio>
+<button id="speak">Transcribe with Whisper →</button></footer>
+<footer>Four fictional passages across two books. Custom searches return passages only.</footer></aside>
+<section>
+<form class="row"><input aria-label="Search library" maxlength="500" required placeholder="Search the sample passages"><button class="primary">Search</button></form>
+<div id="status" role="status"></div>
+<h1 id="question"></h1>
+<div class="box" id="answer" hidden><label id="tag"></label><p id="claim"></p><div id="ref"></div></div>
+<small id="rank"></small><div id="hits"></div>
+</section></div>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+async function run(q,voice=false){
+ const buttons=document.querySelectorAll('button');
+ buttons.forEach(b=>b.disabled=true);
+ el('status').textContent=voice?'Transcribing locally · first load can take a minute…':'Searching with multilingual E5…';
+ el('answer').hidden=true;
+ for(const id of ['hits','rank','question'])el(id).replaceChildren();
+ try{
+  const response=await fetch(voice?'/voice':'/search',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(q)});
+  if(!response.ok)throw Error();
+  const d=await response.json();
+  el('question').textContent=d.query;
+  el('status').textContent=(voice?'Whisper transcript · ':'')+'Live E5 retrieval · '+d.ms+' ms · CPU';
+  document.querySelectorAll('#list button').forEach(b=>b.classList.toggle('active',b.textContent===d.query));
+  if(d.result){
+   el('answer').hidden=false;
+   el('tag').textContent=d.result.found?'Scripted answer · citation checked locally':'Scripted fallback · empty evidence supplied';
+   el('claim').textContent=d.result.answer;
+   el('ref').textContent=d.result.references;
+  }
+  el('rank').textContent=d.hits.length?'Retrieved passages · cosine similarity':'No matching passages';
+  for(const hit of d.hits){
+   const a=document.createElement('article');
+   for(const [tag,text] of [['span',hit.score.toFixed(3)],['b',hit.book+' / '+hit.section],['p',hit.text]]){
+    const node=document.createElement(tag);node.textContent=text;a.append(node);
+   }
+   el('hits').append(a);
+  }
+ }catch{el('status').textContent=voice?'Check your cached Whisper Medium weights, FFmpeg and clip.':'Search unavailable. Check the local server and query.'}
+ finally{buttons.forEach(b=>b.disabled=false)}
+}
+document.querySelector('form').onsubmit=e=>{e.preventDefault();run(document.querySelector('input').value)};
+el('speak').onclick=()=>run('',true);
+fetch('/cases').then(r=>r.json()).then(d=>{
+ for(const q of d.questions){
+  const b=document.createElement('button');b.textContent=q;b.onclick=()=>run(q);el('list').append(b);
+ }
+ el('voice').hidden=!d.voice;run(d.questions[0]);
+});
+</script>
+</html>
