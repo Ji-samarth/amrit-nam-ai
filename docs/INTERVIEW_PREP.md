@@ -15,3 +15,7 @@
 **How would you evaluate changes?** Collect naturally phrased questions, hide method names, deduplicate pooled passages, grade partial support and reserve a blind split. Compare Hit@K and MRR by language, graded relevance and unsupported-query rejection. See [the failed experiments](ENGINEERING_STORIES.md).
 
 **What would you check before deployment?** Verify model and index compatibility, memory under simultaneous voice and text work, writable state, secret injection, provider privacy and a rollback to a known index. The heartbeat detects a stalled loop but cannot prove a provider is reachable.
+
+**Show me a search that goes beyond keyword matching.** Ask “Who got vegetables for fixing the entrance?” In the [recorded run](../assets/walkthrough.gif), the first result mentions tomatoes and gate repair. The cosine score describes embedding similarity, not the probability of a correct answer.
+
+**What would you do after an interrupted build?** Keep the last complete index in service, build in another fresh directory and verify the completion marker, count and embedding configuration before switching. The builder protects existing paths. Switching and rollback remain operator tasks.

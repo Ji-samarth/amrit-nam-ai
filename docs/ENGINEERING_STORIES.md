@@ -41,3 +41,33 @@ These are retrospective development results. The public sample cannot reproduce 
 **Action** — I held capacity until processing completed and wrote an asynchronous test with one slot. The second producer had to wait after the first dequeue.
 
 **Result** — The test confirmed that completion releases capacity. Backpressure can increase waiting time. The test establishes the queue invariant without estimating live throughput.
+
+## 5 · A script change can change the ranking
+
+**Situation** — A reader might write “Saturday ko crew kya karti thi?” while the passage is in English. Roman Hindi also has several spellings for the same word.
+
+**Task** — Show what multilingual search can do without overstating generalisation.
+
+**Action** — I checked the top passage for that synthetic question and compared the meaning with the passage about the pier. I kept this example separate from the four labelled evaluation questions.
+
+**Result** — The English passage ranked first in the captured run. That single success leaves spelling variation and cross-book recall open for human evaluation.
+
+## 6 · Memory pressure and recovery
+
+**Situation** — The local judging pilot ran into memory pressure. The bot also has two large local models with different usage patterns.
+
+**Task** — Avoid loading speech weights for a text-only session and prevent incomplete indexes from reaching readers.
+
+**Action** — I deferred speech model loading until the first voice request and cached one recognizer. The index builder writes to a fresh location and marks completion only after checking the count. For an interrupted build, choose another unused directory and keep serving the previous complete index.
+
+**Result** — The first voice request pays the loading cost. Both models can stay resident afterwards. The sample index and synthetic speech path ran successfully. I have no measured production RAM saving or automated failover claim.
+
+## 7 · Keeping citations traceable
+
+**Situation** — A generated reference can look convincing even when the page is wrong.
+
+**Task** — Make each citation traceable to the passages retrieved for that request.
+
+**Action** — I required a source position and evidence span, checked the normalized span against that passage and built references from local metadata. Tests cover invalid source claims and attempted citation injection.
+
+**Result** — Unsupported source positions and forged citation markers trigger fallback. A genuine quote may still be misinterpreted. Human review remains necessary to assess semantic support.

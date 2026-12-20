@@ -29,3 +29,13 @@ data/*.bin
 *.safetensors
 *.gguf
 *transcript*.json
+*.mp3
+*.m4a
+*.flac
+*.pem
+*.key
+*.env
+*.jsonl
+*.parquet
+/evaluation-data/
+/private/

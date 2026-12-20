@@ -11,8 +11,12 @@
 
 ## Before publishing
 
-- [ ] Choose distribution terms and review dependency and model licenses. No license grant is implied by this checklist.
-- [ ] Record the [walkthrough](DEMO.md), inspect every frame for private information and add the video link.
+- [x] Apply MIT to original code and review [direct dependency terms](THIRD_PARTY.md).
+- [x] Review and embed the [captioned walkthrough](../assets/walkthrough.gif).
 - [ ] Review the final Git tree and author metadata again after any edits. Confirm publication approval before creating a remote or pushing.
 - [ ] Before advertising container support, build and test the image on the target architecture. Docker was unavailable locally. Confirm cache and state ownership for UID 10001 and supply the index via a writable runtime copy.
 - [ ] Before claiming connected operation, separately authorize and verify Telegram and Groq with synthetic content. Avoid overlapping pollers.
+
+## Proposed topics
+
+python, rag, retrieval-augmented-generation, semantic-search, multilingual-nlp, information-retrieval, chromadb, whisper, telegram-bot, speech-recognition, hindi, hinglish

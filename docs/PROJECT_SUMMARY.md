@@ -15,3 +15,7 @@ Run the [synthetic walkthrough](DEMO.md) to follow a query from local search thr
 A retrieval benchmark can reward clues accidentally inserted into questions. I isolated a book-title effect and kept the baseline unchanged. A separate evaluator experiment produced repeatable errors on partial answers. I declined to use its predictions as ground truth.
 
 **Experimental** — title-aware ranking, automated judging and alternative speech providers. Only the optional speech adapters are included here. **Future** — human relevance labels, Hinglish error analysis, multilingual reranking, conditional fine-tuning, production monitoring and cloud validation.
+
+## Evidence for a portfolio review
+
+The [captioned recording](../assets/walkthrough.gif) shows a paraphrase finding the right passage even when key words differ. The public test suite passed 18 checks on macOS ARM64. The browser uses live local retrieval and Whisper with scripted claims. Provider behavior and real-world accuracy remain unverified.
