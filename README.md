@@ -1,12 +1,32 @@
 # Amrit Nam AI
 
-**Find a passage when you remember the idea but forget the page.** This Telegram assistant searches a spiritual reading collection by text or voice. Readers can ask in English, Hindi or Hinglish and follow a citation back to the book and section.
+[![Public demo checks](https://github.com/Ji-samarth/amrit-nam-ai/actions/workflows/public.yml/badge.svg)](https://github.com/Ji-samarth/amrit-nam-ai/actions/workflows/public.yml)
 
-Python 3.11 · multilingual E5-large · ChromaDB · Whisper Medium · FFmpeg · python-telegram-bot · Groq · SQLite
+Find a passage when you remember the idea but forget the page. Search in English, Hindi or Hinglish and follow the result to a book and page. Multilingual E5 ranked the expected passage first on **4 of 4 synthetic questions**. This is a small integration check.
 
-Multilingual E5-large ranked the expected passage first for all four synthetic test questions. [Run the local demo](docs/DEMO.md) to try a question.
+**[Search the fictional library](https://ji-samarth.github.io/amrit-nam-ai/)** · [Run the local voice demo](docs/DEMO.md)
 
-## See it work
+![Browser results showing page references and similarity scores](assets/search.png)
+
+## Browser search
+
+The public app contains two fictional books, four passages and no connected services for answers. Questions stay in your browser. Search history lasts until you reload the page.
+
+- **Instant** averages cosine similarities from E5-large for recognized terms. A small hand-written dictionary maps Hindi and Roman Hindi variants to English terms. Missing terms are ignored. An unknown query prompts you to try another phrase.
+- **Full query** downloads a quantized multilingual E5-small encoder on demand through Transformers.js 3.8.1. It embeds passages and questions with their respective prefixes, mean pools and normalizes vectors, then ranks by dot product. Expect a large initial download. If unavailable, instant search remains usable.
+- **Interpretation** Higher scores indicate closer vectors. They cannot establish whether a question has an answer. For example, an irrelevant question with a familiar word can still return results.
+
+Serve locally with `python3 -m http.server 8000 --directory site` and open http://localhost:8000. The site has no build dependency. To regenerate the term matrix after installing the Python environment below, run `python scripts/build_search.py`. This also measures both unquantized encoders on the four labelled questions in samples/labels.json.
+
+On an M3 Pro with cached weights, loading and encoding the four passages took 3.55 s for large and 1.10 s for small. Four sequential queries took 249 ms and 24 ms respectively. Both ranked all four expected passages first. The instant vocabulary was designed around this corpus, so these checks cannot estimate performance on new books.
+
+### Publish the browser app
+
+Run `python3 -m unittest discover -s tests -p test_public.py` and `node --check site/app.js`. Review all three files under site before publishing. Use `git subtree push --prefix site origin gh-pages` and point GitHub Pages at the root of that branch. Only the static app is deployed.
+
+## Local voice and citation demo
+
+The full Telegram application supports text and voice with Python 3.11, multilingual E5-large, ChromaDB, Whisper Medium, FFmpeg, python-telegram-bot, Groq and SQLite. The local walkthrough isolates retrieval and evidence checks without connecting to Telegram or Groq.
 
 Try **“Who got vegetables for fixing the entrance?”** The first result describes neighbours receiving tomatoes for repairing a gate. E5 connects the paraphrase to the passage even though the words *vegetables*, *fixing* and *entrance* never appear in it.
 
@@ -71,3 +91,7 @@ M3 Pro, 18 GB, Python 3.11.15. After one warm-up per question, ten rounds timed 
 Roman Hindi spelling and cross-book questions remain challenging. Next steps include blind human labels, Hinglish error analysis and multilingual reranking. Consider supervised fine-tuning only with sufficient labels. Monitoring and cloud validation are future work.
 
 [MIT license](LICENSE) for original code · [Third-party terms](docs/THIRD_PARTY.md) · [Project brief](docs/PROJECT_SUMMARY.md)
+
+## Acknowledgements
+
+The optional browser encoder uses [Xenova’s ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small) of multilingual E5-small and [Transformers.js](https://github.com/huggingface/transformers.js). OpenAI Codex assisted with the public browser implementation, documentation and checks.
