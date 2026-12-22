@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Amrit Nam AI · Passage search</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#183e38;font:16px/1.5 system-ui,sans-serif}
+main,header{width:min(94%,1000px);margin:auto}header,nav,form,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0;border-bottom:1px solid #dadbd0}a{color:inherit}header a{text-decoration:none;font-size:14px}
+b{font: bold 23px Georgia}button,input{font:inherit;color:inherit}button,summary{cursor:pointer}button{border:1px solid #cbd2c7;background:transparent;border-radius:30px;padding:8px 15px;font-size:14px}button:hover{background:#e4ebe1}
+.hero{position:relative;padding:50px 0 20px}svg{position:absolute;right:0;top:8px;width:39%;z-index:-1}h1,h2,p{margin:0}h1{font:normal clamp(38px,5.5vw,63px)/1.1 Georgia;letter-spacing:-.04em;max-width:65%;margin:10px 0 15px}small,label{font:bold 12px system-ui;text-transform:uppercase;letter-spacing:.12em;color:#895024}
+form{padding:9px 10px 9px 22px;background:white;border:1px solid #b7c9bd;border-radius:16px;box-shadow:0 7px 22px #2846390d}form:focus-within{outline:2px solid #557d68}input{flex:1;min-width:0;outline:none;border:none;font-size:18px}form button{background:#18584f;color:white;padding:13px 24px;border:0;border-radius:11px;font-weight:bold}form button:hover{background:#103e38}
+nav{flex-wrap:wrap;justify-content:start;margin-top:15px;gap:8px}
+section{padding:24px 0}article{background:#fffefa;padding:24px 30px;border:1px solid #dfdfd3;border-radius:16px;margin:14px 0}
+article:first-child{border-left:5px solid #287461}article p{font:22px/1.5 Georgia;margin:12px 0}article span,#status,#model,footer{font-size:14px;color:#526861}
+h2{font:26px Georgia}details{border-top:1px solid #d3dacc;padding:17px 0}summary{font-weight:600}details p,footer{margin:12px 0 20px}#status{margin-top:15px}#model{display:block;margin:8px 0}
+@media(max-width:700px){main,header{width:90%}header{padding:14px 0}.hero{padding:24px 0 12px}svg{top:30px;width:44%}h1{font-size:35px}.hero p{font-size:14px}form{padding:7px 7px 7px 10px}form button{padding:12px}input{font-size:16px}article{padding:18px}article p{font-size:19px}nav{gap:5px}nav button{font-size:13px;padding:6px 10px}article .row{flex-wrap:wrap}b{font-size:19px}}
+</style>
+<header><b>◈ &nbsp;Amrit Nam AI</b><a href="https://github.com/Ji-samarth/amrit-nam-ai">Source code ↗</a></header>
+<main>
+<div class="hero">
+<svg viewBox="0 0 400 220" aria-hidden="true">
+<circle cx="242" cy="96" r="59" fill="#edac62"/>
+<path fill="#bfd0bd" d="M0 178Q83 75 134 107T260 97T400 84V218H0Z"/>
+<path fill="#749d8c" d="M0 151Q77 103 151 152T310 135T400 108V218H0Z"/>
+<path fill="#275a53" d="M0 190Q50 141 131 173T305 152T400 140V220H0Z"/>
+<path fill="#faf8f1" d="M165 220Q270 195 186 190T221 164Q171 180 237 185T235 220Z"/>
+<path fill="none" stroke="#254338" stroke-width="2" d="M99 54q9 -3 15 6q3 -10 13 -10M139 38q7 -2 11 5q4 -8 10 -7"/>
+</svg>
+<small>Passage search</small><h1>Find the words you remember.</h1>
+<p>Explore four fictional passages in English, Hindi or Hinglish.</p></div>
+<form><input aria-label="Question" type="search" maxlength="240" value="Who received the first tomatoes?" autocomplete="off"><button>Search →</button></form>
+<nav aria-label="Sample questions"><button>Where was the blue bowl?</button><button>रविवार को क्या हुआ?</button><button>Shanivar ko crew ne kya kiya?</button></nav>
+<div id="status" role="status">Loading synthetic library…</div>
+<section><h2>Closest passages</h2><div id="results"></div></section>
+<details><summary>Recent searches</summary><nav id="recent">Your searches stay in this tab.</nav></details>
+<details open><summary>How search works</summary><p>Instant search combines precomputed multilingual E5-large similarities for a small vocabulary with Hindi and Hinglish aliases. It ignores unfamiliar words. Scores rank passages and do not measure certainty. Only original excerpts appear here. No answers are generated.</p>
+<button id="enable">Enable full-query search · ~120 MB</button><span id="model">Optional multilingual E5-small runs on this device. Model files download from Hugging Face and jsDelivr. Your question stays local.</span></details>
+<footer>Synthetic demonstration · Two fictional books · No private collection or connected bot</footer></main>
+<script type="module" src="./app.js"></script></html>
