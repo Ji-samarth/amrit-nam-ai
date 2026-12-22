@@ -1,8 +1,10 @@
-# Amrit Nam Bot
+# Amrit Nam AI
 
 **Find a passage when you remember the idea but forget the page.** This Telegram assistant searches a spiritual reading collection by text or voice. Readers can ask in English, Hindi or Hinglish and follow a citation back to the book and section.
 
 Python 3.11 · multilingual E5-large · ChromaDB · Whisper Medium · FFmpeg · python-telegram-bot · Groq · SQLite
+
+Multilingual E5-large ranked the expected passage first for all four synthetic test questions. [Run the local demo](docs/DEMO.md) to try a question.
 
 ## See it work
 

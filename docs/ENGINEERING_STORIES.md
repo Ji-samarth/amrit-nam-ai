@@ -1,4 +1,4 @@
-# Decisions I can defend in an interview
+# Retrieval and evaluation decisions
 
 These are retrospective development results. The public sample cannot reproduce the original corpus experiments. Counts refer to source matches or synthetic classification, never user satisfaction.
 

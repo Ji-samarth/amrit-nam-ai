@@ -8,7 +8,7 @@ I separated indexing, retrieval, generation and delivery so each failure can be 
 
 ## What I can demonstrate
 
-Run the [synthetic walkthrough](DEMO.md) to follow a query from local search through citation formatting. The public example includes two invented works and a deliberately unanswerable question. The connected bot requires separate provisioning. No public service is running as part of this release.
+Run the [synthetic walkthrough](DEMO.md) to follow a query from local search through citation formatting. The public example includes two invented works and a deliberately unanswerable question. The connected bot requires separate provisioning. The public search app runs separately in the browser.
 
 ## What I learned
 
@@ -16,6 +16,6 @@ A retrieval benchmark can reward clues accidentally inserted into questions. I i
 
 **Experimental** — title-aware ranking, automated judging and alternative speech providers. Only the optional speech adapters are included here. **Future** — human relevance labels, Hinglish error analysis, multilingual reranking, conditional fine-tuning, production monitoring and cloud validation.
 
-## Evidence for a portfolio review
+## Local demonstration
 
 The [captioned recording](../assets/walkthrough.gif) shows a paraphrase finding the right passage even when key words differ. The public test suite passed 18 checks on macOS ARM64. The browser uses live local retrieval and Whisper with scripted claims. Provider behavior and real-world accuracy remain unverified.
