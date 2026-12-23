@@ -94,4 +94,4 @@ Roman Hindi spelling and cross-book questions remain challenging. Next steps inc
 
 ## Acknowledgements
 
-The optional browser encoder uses [Xenova’s ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small) of multilingual E5-small and [Transformers.js](https://github.com/huggingface/transformers.js). OpenAI Codex assisted with the public browser implementation, documentation and checks.
+The optional browser encoder uses [Xenova’s ONNX conversion](https://huggingface.co/Xenova/multilingual-e5-small) of multilingual E5-small and [Transformers.js](https://github.com/huggingface/transformers.js).
