@@ -74,3 +74,19 @@ export async function loadEncoder(docs) {
     return bank.map(d => d.reduce((s,v,i) => s + v*q[i],0));
   };
 }
+
+// A related topic need not supply the requested fact. This conservative,
+// collection-specific postfilter runs after the statistical gate.
+const facets = [
+  [/\b(price|costs?|rate|fare|rupees|charge|fees?|payment|kitne paise|daam|kimat|kiraya|ticket)\b|कीमत|दाम|रुपये|किराय|कितने में|भाव|शुल्क/i, /₹|rupees|रुपये/],
+  [/\b(phone|telephone|contact|email|address|postcode|pincode|pin code|pata|gps)\b|पता|फ़ोन|फोन|नंबर|ईमेल/i, /@|\d{6}/],
+  [/\b(born|birthday|age|birthplace|aged|umar|umra)\b|जन्म|उम्र|आयु/i, /born|birth|years old|उम्र|जन्म/],
+  [/\b(name|naam|called|named)\b|नाम/i, /Mira|नाम/],
+  [/\b(brand|manufacturer|company|model number)\b|कंपनी|ब्रांड/i, /brand|company|कंपनी/],
+  [/\b(forecast|tomorrow|current|live|today|now|aaj)\b|आज|तापमान|कल /i, /forecast|today|आज/],
+  [/\b(schedule|departure|depart|departs|arrives|opening hours|what time|baje)\b|बजे|समय सारणी/i, /\d:\d|noon|dawn|बजे/]
+];
+
+export function supported(query, document) {
+  return facets.every(([asks, supplies]) => !asks.test(query) || supplies.test(document));
+}
