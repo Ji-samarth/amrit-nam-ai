@@ -77,9 +77,32 @@ export async function loadEncoder(docs) {
 
 // A related topic need not supply the requested fact. This conservative,
 // collection-specific postfilter runs after the statistical gate.
+// A bare number is not automatically the quantity being asked about.
+// For counts, strip durations first so "five minutes" cannot count people.
+const duration = /\b(seconds?|minutes?|hours?|weeks?|months?|years?|din|ghante?)\b|मिनट|घंट|सप्ताह|महीने|वर्ष/i;
+const quantity = /\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|dozen|hundred|several|twice|ek|teen|char|paanch)\b|[०-९]|(?:^|\s)(?:एक|दो|तीन|चार|पाँच|छह|सात|आठ|नौ|दस)(?=\s|$)/i;
+function countEvidence(query, text) {
+  if (!/\bhow many\b|कितने|\bkitne\b/i.test(query)) return true;
+  if (duration.test(query)) return duration.test(text);
+  const withoutTime = text.replace(/\S+\s+(seconds?|minutes?|hours?|weeks?|months?|years?|मिनट|घंटे)/gi, '');
+  return quantity.test(withoutTime);
+}
+
 const facets = [
-  [/\b(price|costs?|rate|fare|rupees|charge|fees?|payment|kitne paise|daam|kimat|kiraya|ticket)\b|कीमत|दाम|रुपये|किराय|कितने में|भाव|शुल्क/i, /₹|rupees|रुपये/],
-  [/\b(phone|telephone|contact|email|address|postcode|pincode|pin code|pata|gps)\b|पता|फ़ोन|फोन|नंबर|ईमेल/i, /@|\d{6}/],
+  [/\bhow long (did|does|do|will)|\bkitni der\b|कितनी देर/i, duration],
+  [/\b(year|which decade)\b|किस साल|किस वर्ष/i, /\b[12]\d{3}\b|[०-९]{4}/],
+  [/\b(date|calendar day)\b|तारीख/i, /\b(january|february|march|april|may|june|july|august|september|october|november|december|\d{1,2}[/-]\d{1,2})\b/i],
+  [/\b(size|height|width|diameter|dimensions|how tall|how wide|how big|length)\b|लंबाई|आकार|ऊँचाई/i, /\b(\d+|small|large|tiny|medium|tall|wide|metres?|meters?|centimetres?|inches|feet)\b|छोट|बड़|मीटर/i],
+  [/\b(weigh|weighs|weighed|kilos?|kilograms?)\b|वजन|किलो/i, /\b(grams?|kilos?|kilograms?|kg|lbs?|pounds?|tons?)\b|वजन|ग्राम|किलो/i],
+  [/\bwhere\b.*\b(made|manufactured|produced|built)\b/i, /\b(made|manufactured|produced|built)\b/i],
+  [/\b(bought|purchased|buy|kharida)\b|खरीद/i, /\b(bought|purchased|buy|kharida)\b|खरीद/i],
+  [/\b(invented|inventor|designed|designer|founded|founder)\b/i, /\b(invented|inventor|designed|designer|founded|founder)\b/i],
+  [/\b(surname|last name|family name)\b|उपनाम/i, /\b(surname|last name|family name)\b|उपनाम/i],
+  [/\bhow old\b|कितनी उम्र/i, /years? old|aged|उम्र/i],
+  [/\b(serial number|registration number|product code|identifier)\b/i, /\b[A-Z0-9-]*\d{3,}[A-Z0-9-]*\b/],
+
+  [/\b(price|expensive|rupaye|costs?|rate|fare|rupees|charge|fees?|payment|kitne paise|daam|kimat|kiraya|ticket)\b|कीमत|दाम|रुपये|किराय|कितने में|भाव|शुल्क/i, /₹|rupees|रुपये/],
+  [/\b(phone|telephone|contact|email|address|postal code|postcode|pincode|pin code|pata|gps)\b|पता|फ़ोन|फोन|नंबर|ईमेल/i, /@|\d{6}/],
   [/\b(born|birthday|age|birthplace|aged|umar|umra)\b|जन्म|उम्र|आयु/i, /born|birth|years old|उम्र|जन्म/],
   [/\b(name|naam|called|named)\b|नाम/i, /Mira|नाम/],
   [/\b(brand|manufacturer|company|model number)\b|कंपनी|ब्रांड/i, /brand|company|कंपनी/],
@@ -88,5 +111,5 @@ const facets = [
 ];
 
 export function supported(query, document) {
-  return facets.every(([asks, supplies]) => !asks.test(query) || supplies.test(document));
+  return countEvidence(query, document) && facets.every(([asks, supplies]) => !asks.test(query) || supplies.test(document));
 }
