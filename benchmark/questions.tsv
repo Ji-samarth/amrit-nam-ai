@@ -1,0 +1,50 @@
+test	1	Where was the blue dish placed?	नीला कटोरा कहाँ रखा था?	Neela katora kidhar tha?
+test	2	How did the crew spend Saturdays?	शनिवार को नाविक क्या करते थे?	Saturday ko sailors kitni der chup baithe?
+test	3	Who was given the early crop of tomatoes?	पहली बार टमाटर किसे दिए गए?	Gate repair karne walon ko kya mila?
+test	4	What did gardeners do after sitting quietly on Sunday?	रविवार को पौधों को कौन सींचता है?	Sunday ko paudhon ka kya karte hain?
+dev	5	How did Mira guide the children back?	मीरा ने कौन सा फीता लगाया?	Jetty par ribbon kisne lagaya?
+test	6	Which utensil fixed the weather instrument?	हवा से खराब यंत्र कैसे ठीक हुआ?	Weather vane kis cheez se seedha kiya?
+test	7	What was stamped on the island books?	द्वीप तक किताबें कैसे पहुँचीं?	Ferry mein school ka kya samaan aaya?
+test	8	What colour was the light near the rescue boat?	सर्दियों में नाव के पास क्या था?	Lifeboat ke side kaunsi roshni thi?
+dev	9	What slowed the harbour timepiece?	बंदरगाह की घड़ी कितनी पीछे थी?	Clock ke gears par kya tha?
+test	10	How was the trapped animal freed?	कछुए को कहाँ छोड़ा गया?	Turtle ko net se kaise nikala?
+test	11	What shielded the bean seedlings overnight?	ठंड से फलियों को कैसे बचाया?	Frost se beans kaise bache?
+dev	12	How did the kids check the level in the jug?	वर्षा का पानी किस बर्तन में जमा हुआ?	Greenhouse ki chhat se kya aaya?
+test	13	Why grow orange flowers by the wall?	तितलियों को बुलाने के लिए क्या लगाया?	Marigold ke paas kaun aaya?
+test	14	Which plants received the leaf compost?	बच्चों ने सूखे पत्तों का क्या किया?	Patton ki khaad kahan dali?
+test	15	Where did the swarm go after leaving the bench?	मधुमक्खियों का नया घर कहाँ था?	Bees ko kisne shift kiya?
+test	16	What was swapped for basil at the exchange?	बीजों की अदला बदली कब हुई?	Pumpkin seeds ke badle kya mila?
+dev	17	Which mangoes went into the chutney?	पके आम कहाँ दर्ज किए गए?	Aam ka record kisne rakha?
+test	18	What washed the bird painting away?	फाटक पर चिड़िया किस रंग की थी?	Garden gate pe bachchon ne kya paint kiya?
+test	19	How did the teacher illustrate the river without electricity?	भूगोल की कक्षा क्यों रुकी?	Power cut mein geography kaise padhayi?
+dev	20	Where were school rainfall readings recorded?	बारिश नापने के लिए छात्रों ने क्या बनाया?	Rain gauge kis cheez se banaya?
+test	21	Which tale did the youngest pupil pick?	दोपहर के बाद छात्र कहाँ पढ़ते थे?	Lunch ke baad kis ped ke niche padte the?
+test	22	Why rehearse songs by the stairs?	गाना गाने वालों को गूँज से क्या फायदा हुआ?	Choir ne practice kahan ki?
+test	23	How much weight could the paper structure carry?	कितने बच्चों ने पुल बनाया?	Paper bridge par kitne sikke rakhe?
+test	24	Where was the extra key kept?	अभ्यास के समय कौन सी अलमारी बंद थी?	First aid ki chabi kidhar rakhi?
+dev	25	Why was a battery replaced?	कारीगर को किसने चाय दी?	School wali ghadi kaise theek hui?
+test	26	What did students observe through the borrowed instrument?	चाँद के गड्ढे किसकी मदद से देखे?	Camp mein telescope se kya dekha?
+test	27	What did the class store in the earthen dish?	शुक्रवार को बटन कैसे छाँटे जाते थे?	Clay bowl mein kya rakha gaya?
+test	28	Why did the baker leave early each Tuesday?	रोटी बनाना कहाँ सिखाया जाता था?	Apprentice ghar kya le gaye?
+dev	29	How did the tailor keep customers dry?	दुकान पर तिरपाल क्यों लगाया?	Darzi ne baarish mein kya lagaya?
+test	30	Why was the empty weighing pan uneven?	संतरे कैसे तोले जाते थे?	Tarazu mein kya loose tha?
+test	31	What could customers trade for cookies?	चाय वाले ने मर्तबानों में क्या भरा?	Biscuits ke liye kaunsa container diya?
+test	32	How did merchants keep their accounts dry?	बाढ़ में बहीखाते कहाँ रखे थे?	Flood ke baad ledger ka kya haal tha?
+test	33	Where did the remaining flowers go?	स्कूल के संगीत कार्यक्रम में माला कैसे बनी?	Florist ne roses kisko diye?
+dev	34	What did the cobbler make from spare rubber?	चप्पल के तलवे किस चीज़ से बनाए?	Mochi ne purane tyre ka kya banaya?
+test	35	How was fragile crockery protected in transit?	बहनें बर्तन बाज़ार कैसे लाईं?	Cup ko newspaper mein kyun lapeta?
+test	36	Who recovered the lost lamp?	मसालों की मेज के नीचे क्या मिला?	Market ki lantern kahan mili?
+dev	-	What does a ribbon cost?	घड़ी कितने रुपये की थी?	Jug ki price batao
+dev	-	What is the capital of France?	प्रधानमंत्री कौन हैं?	Train ka time kya hai?
+dev	-	Who owned the cotton mill?	चाय की रेसिपी बताओ	Darzi ka phone number?
+dev	-	When was Mira born?	आमों का वजन कितना था?	Rain gauge ki company ka naam?
+test	-	When does the ferry depart?	नाव का किराया कितना था?	Ferry ticket kitne ka hai?
+test	-	Name the teacher who taught geography.	स्कूल का पता क्या है?	Teacher ka naam kya tha?
+test	-	How many people live in this town?	शहर का नाम बताइए	Town ka pin code?
+test	-	What is the price of tomatoes in Mumbai?	टमाटर कितने में बिके?	Tamatar ka rate kya hai?
+test	-	Did the librarian adopt a cat?	माली का जन्म कब हुआ?	Baker ki age batao
+test	-	What is the weather in Delhi tomorrow?	कल कितना तापमान रहेगा?	Kal mausam kaisa hai?
+test	-	How many pages are in the schoolbooks?	किताब किसने लिखी?	Library kitne baje khulti hai?
+test	-	Which brand of telescope was used?	साइकिल का रंग क्या था?	Bridge kitna lamba tha?
+test	-	Which team won the cricket cup?	आज का स्कोर क्या है?	India ka match kab hai?
+test	-	How do I delete my account?	पासवर्ड कैसे बदलें?	Pizza order karo
