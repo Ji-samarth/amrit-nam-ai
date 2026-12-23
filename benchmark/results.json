@@ -1,0 +1,93 @@
+{
+  "fast.raw": {
+    "top1": 0.4405,
+    "recall3": 0.4881,
+    "mrr3": 0.4623,
+    "ndcg3": 0.469,
+    "en": 0.4286,
+    "hi": 0.1786,
+    "mix": 0.7143
+  },
+  "fast.tagged": {
+    "top1": 0.9405,
+    "recall3": 0.9762,
+    "mrr3": 0.9563,
+    "ndcg3": 0.9615,
+    "en": 0.8571,
+    "hi": 0.9643,
+    "mix": 1
+  },
+  "fast.dense": {
+    "top1": 0.4405,
+    "recall3": 0.6071,
+    "mrr3": 0.5179,
+    "ndcg3": 0.541,
+    "en": 0.4643,
+    "hi": 0.1429,
+    "mix": 0.7143
+  },
+  "fast.hybrid": {
+    "top1": 0.9167,
+    "recall3": 0.9643,
+    "mrr3": 0.9405,
+    "ndcg3": 0.9467,
+    "en": 0.8571,
+    "hi": 0.8929,
+    "mix": 1,
+    "positiveAccepted": 77,
+    "correctAccepted": 72,
+    "negativeRejected": 13,
+    "falseAccepts": [
+      "When does the ferry depart?",
+      "नाव का किराया कितना था?",
+      "Ferry ticket kitne ka hai?",
+      "Name the teacher who taught geography.",
+      "स्कूल का पता क्या है?",
+      "Teacher ka naam kya tha?",
+      "What is the price of tomatoes in Mumbai?",
+      "Tamatar ka rate kya hai?",
+      "Did the librarian adopt a cat?",
+      "Baker ki age batao",
+      "What is the weather in Delhi tomorrow?",
+      "How many pages are in the schoolbooks?",
+      "Library kitne baje khulti hai?",
+      "Which brand of telescope was used?",
+      "साइकिल का रंग क्या था?",
+      "Bridge kitna lamba tha?",
+      "Which team won the cricket cup?"
+    ]
+  },
+  "full.dense": {
+    "top1": 0.619,
+    "recall3": 0.8333,
+    "mrr3": 0.7103,
+    "ndcg3": 0.7418,
+    "en": 0.6786,
+    "hi": 0.4286,
+    "mix": 0.75
+  },
+  "full.hybrid": {
+    "top1": 0.9048,
+    "recall3": 0.9762,
+    "mrr3": 0.9385,
+    "ndcg3": 0.9483,
+    "en": 0.8929,
+    "hi": 0.8571,
+    "mix": 0.9643,
+    "positiveAccepted": 74,
+    "correctAccepted": 68,
+    "negativeRejected": 20,
+    "falseAccepts": [
+      "When does the ferry depart?",
+      "नाव का किराया कितना था?",
+      "Name the teacher who taught geography.",
+      "स्कूल का पता क्या है?",
+      "Teacher ka naam kya tha?",
+      "Baker ki age batao",
+      "How many pages are in the schoolbooks?",
+      "Library kitne baje khulti hai?",
+      "साइकिल का रंग क्या था?",
+      "Bridge kitna lamba tha?"
+    ]
+  }
+}
