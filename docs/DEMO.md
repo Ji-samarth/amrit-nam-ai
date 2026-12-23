@@ -1,5 +1,7 @@
 # Reproduce the walkthrough
 
+This recording predates the stricter full-sentence check. Current guided replies quote complete sentences in their original language.
+
 [Watch the 70-second GIF](../assets/walkthrough.gif). Captions accompany actual local browser states. Frame durations were edited for readability, including the transcription wait. The GIF contains no audio. Only local inference runs during this demo.
 
 | Time | Action | What to check |

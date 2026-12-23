@@ -8,7 +8,7 @@ I separated indexing, retrieval, generation and delivery so each failure can be 
 
 ## What I can demonstrate
 
-Run the [synthetic walkthrough](DEMO.md) to follow a query from local search through citation formatting. The public example includes two invented works and a deliberately unanswerable question. The connected bot requires separate provisioning. The public search app runs separately in the browser.
+Run the [synthetic walkthrough](DEMO.md) to follow a query from local search through citation formatting. The local example includes two invented works and a deliberately unanswerable question. The connected bot requires separate provisioning. The browser release searches 36 passages in four fictional books. See the [benchmark](../README.md#retrieval-experiment).
 
 ## What I learned
 
@@ -18,4 +18,4 @@ A retrieval benchmark can reward clues accidentally inserted into questions. I i
 
 ## Local demonstration
 
-The [captioned recording](../assets/walkthrough.gif) shows a paraphrase finding the right passage even when key words differ. The public test suite passed 18 checks on macOS ARM64. The browser uses live local retrieval and Whisper with scripted claims. Provider behavior and real-world accuracy remain unverified.
+The [captioned recording](../assets/walkthrough.gif) shows a paraphrase finding the right passage even when key words differ. The local walkthrough uses live retrieval and Whisper with scripted selections. The recording predates the complete-sentence citation check. Provider behavior and real-world accuracy remain unverified.
