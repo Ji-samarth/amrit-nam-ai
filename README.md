@@ -41,10 +41,12 @@ Each mode has a separate L2-regularized classifier fitted on the 36 development 
 
 | Mode | Accepted positives | Correct first after acceptance | Negatives rejected by classifier | Rejected with extra rules |
 |---|---:|---:|---:|---:|
-| Instant | 77/84 | 72/84 | 13/30 | 25/30 |
-| Full query | 74/84 | 68/84 | 20/30 | 27/30 |
+| Instant | 77/84 | 72/84 | 13/30 | 26/30 |
+| Full query | 74/84 | 68/84 | 20/30 | 28/30 |
 
 Rules for missing facts were added **after examining false accepts**. The last column is a regression result on known examples. The rules did not change positive counts on this sample. They can reject valid questions or miss indirect phrasing. See [per-method results and pre-rule false accepts](benchmark/results.json).
+
+The evidence checks distinguish requested attributes such as counts, duration, dates, origin and measurements. For instance, “five minutes” cannot establish the number of people present. The [14 paired examples](tests/evidence.mjs) test present and missing evidence for each question. These checks look for cues in the top passage and cannot prove that a number belongs to the requested entity. They do not change the underlying ranking.
 
 ### Reproduce the public app
 
@@ -55,6 +57,7 @@ In a second terminal, use Node 22+, Python 3.11+, installed Google Chrome and in
 ```sh
 python3 -m unittest discover -s tests -p test_public.py
 node tests/search.mjs
+node tests/evidence.mjs
 npm install --prefix /tmp/amrit-eval playwright@1.66.1
 NODE_PATH=/tmp/amrit-eval/node_modules node scripts/evaluate.mjs
 ```

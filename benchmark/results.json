@@ -40,7 +40,7 @@
     "postPolicy": {
       "positiveAccepted": 77,
       "correctAccepted": 72,
-      "negativeRejected": 25
+      "negativeRejected": 26
     },
     "falseAccepts": [
       "When does the ferry depart?",
@@ -85,7 +85,7 @@
     "postPolicy": {
       "positiveAccepted": 74,
       "correctAccepted": 68,
-      "negativeRejected": 27
+      "negativeRejected": 28
     },
     "falseAccepts": [
       "When does the ferry depart?",
