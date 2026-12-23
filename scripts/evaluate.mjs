@@ -1,13 +1,14 @@
 // Run from the repository root with site/ served on localhost.
 import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { accept, order } from '../site/search.mjs';
+import { accept, order, supported } from '../site/search.mjs';
 const {chromium} = createRequire(import.meta.url)('playwright');
 const questions = readFileSync('benchmark/questions.tsv','utf8').trim().split('\n')
   .flatMap(row => {
     const [split,id,...queries] = row.split('\t');
     return queries.map((q,i)=>({split, target:id==='-'?-1:Number(id)-1, lang:['en','hi','mix'][i], q}));
   });
+const docs = JSON.parse(readFileSync('site/index.json')).docs;
 const mean = x => x.reduce((sum,v)=>sum+v,0)/x.length;
 const round = v => Number(v.toFixed(4));
 
@@ -54,6 +55,10 @@ function measure(test,method,model) {
     result.positiveAccepted = positives.filter(accepts).length;
     result.correctAccepted = positives.filter(q=>accepts(q) && rank(q)===1).length;
     result.negativeRejected = negatives.filter(q=>!accepts(q)).length;
+    const policy = q => accepts(q) && supported(q.q,docs[order(q[mode][field])[0].i].text);
+    result.postPolicy = {positiveAccepted:positives.filter(policy).length,
+      correctAccepted:positives.filter(q=>policy(q) && rank(q)===1).length,
+      negativeRejected:negatives.filter(q=>!policy(q)).length};
     result.falseAccepts = negatives.filter(accepts).map(q=>q.q);
   }
   return result;

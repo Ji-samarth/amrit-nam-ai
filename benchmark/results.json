@@ -37,6 +37,11 @@
     "positiveAccepted": 77,
     "correctAccepted": 72,
     "negativeRejected": 13,
+    "postPolicy": {
+      "positiveAccepted": 77,
+      "correctAccepted": 72,
+      "negativeRejected": 25
+    },
     "falseAccepts": [
       "When does the ferry depart?",
       "नाव का किराया कितना था?",
@@ -77,6 +82,11 @@
     "positiveAccepted": 74,
     "correctAccepted": 68,
     "negativeRejected": 20,
+    "postPolicy": {
+      "positiveAccepted": 74,
+      "correctAccepted": 68,
+      "negativeRejected": 27
+    },
     "falseAccepts": [
       "When does the ferry depart?",
       "नाव का किराया कितना था?",

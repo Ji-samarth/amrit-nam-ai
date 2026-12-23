@@ -26,13 +26,13 @@ h2{font:26px Georgia}details{border-top:1px solid #d3dacc;padding:17px 0}summary
 <path fill="none" stroke="#254338" stroke-width="2" d="M99 54q9 -3 15 6q3 -10 13 -10M139 38q7 -2 11 5q4 -8 10 -7"/>
 </svg>
 <small>Passage search</small><h1>Find the words you remember.</h1>
-<p>Explore four fictional passages in English, Hindi or Hinglish.</p></div>
+<p>Search 36 fictional passages in English, Hindi or Hinglish.</p></div>
 <form><input aria-label="Question" type="search" maxlength="240" value="Who got tomatoes?" autocomplete="off"><button>Search →</button></form>
 <nav aria-label="Sample questions"><button>Where was the blue bowl?</button><button>रविवार को क्या हुआ?</button><button>Shanivar ko crew ne kya kiya?</button></nav>
 <div id="status" role="status">Loading synthetic library…</div>
 <section><h2>Closest passages</h2><div id="results"></div></section>
 <details><summary>Recent searches</summary><nav id="recent">Your searches stay in this tab.</nav></details>
-<details open><summary>How search works</summary><p>Instant search combines precomputed multilingual E5-large similarities for a small vocabulary with Hindi and Hinglish aliases. It ignores unfamiliar words. Scores rank passages and do not measure certainty. Only original excerpts appear here. No answers are generated.</p>
-<button id="enable">Enable full-query search · ~120 MB</button><span id="model">Optional multilingual E5-small runs on this device. Model files download from Hugging Face and jsDelivr. Your question stays local.</span></details>
-<footer>Synthetic demonstration · Two fictional books · No private collection or connected bot</footer></main>
+<details open><summary>How search works</summary><p>Instant search blends BM25 keyword matches and multilingual E5 term scores. Full-query mode adds sentence embeddings on your device. An evidence filter can decline weak matches. Rank scores only compare excerpts for the current query. They do not establish that a passage answers the question. No answers are generated.</p>
+<button id="enable" disabled>Enable full-query search · ~120 MB</button><span id="model">Optional multilingual E5-small runs on this device. Model files download from Hugging Face and jsDelivr. Your question stays local.</span></details>
+<footer>Synthetic demonstration · Four fictional books · No private collection or connected bot</footer></main>
 <script type="module" src="./app.js"></script></html>

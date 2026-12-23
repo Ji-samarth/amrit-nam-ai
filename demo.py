@@ -11,23 +11,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CASES = [
-    (
-        "Where did the keeper put the blue bowl?",
-        "demo-1",
-        "The keeper put it by the window.",
-    ),
-    (
-        "Who received the first tomatoes?",
-        "demo-3",
-        "The neighbours who helped fix the gate.",
-    ),
-    ("रविवार को लोग पौधों के लिए क्या करते हैं?", "demo-4", "वे मिलकर पौधों को पानी देते हैं।"),
-    (
-        "Saturday ko crew kya karti thi?",
-        "demo-2",
-        "Crew pier par paanch minute shaanti se reflection karti thi.",
-    ),
-    ("When does the ferry depart?", None, None),
+    ("Where did the keeper put the blue bowl?", "demo-1"),
+    ("Who received the first tomatoes?", "demo-3"),
+    ("रविवार को लोग पौधों के लिए क्या करते हैं?", "demo-4"),
+    ("Saturday ko crew kya karti thi?", "demo-2"),
+    ("When does the ferry depart?", None),
 ]
 
 
@@ -42,12 +30,13 @@ def search(query):
     start = time.perf_counter()
     hits = retrieve(query)
     out = dict(query=query, hits=hits, ms=round((time.perf_counter() - start) * 1000))
-    for question, uid, sentence in CASES:
+    for question, uid in CASES:
         if key(query) == key(question):
             claims = [
-                dict(source=i, sentence=sentence, evidence=h["text"])
+                dict(source=i, sentence=quote, evidence=quote)
                 for i, h in enumerate(hits, 1)
                 if h["id"] == uid
+                for quote in re.split(r"(?<=[.!?।])\s+", h["text"])[:1]
             ]
             result = validate(json.dumps(dict(claims=claims)), hits)
             out.update(result=result, passed=result["found"] == bool(uid))
@@ -99,7 +88,7 @@ def interactive():
     print(
         "\nAMRIT NAM BOT   /   Synthetic library   ·   Live retrieval   ·   Scripted answers"
     )
-    for i, (q, _, _) in enumerate(CASES, 1):
+    for i, (q, _) in enumerate(CASES, 1):
         print(f"  {i}   {q}")
     while True:
         try:
@@ -153,7 +142,7 @@ def main():
             EMBEDDING_MODEL,
         )
         if args.check:
-            results = [show(q) for q, _, _ in CASES]
+            results = [show(q) for q, _ in CASES]
             benchmark()
             if not all(results):
                 raise SystemExit("Guided check failed")
